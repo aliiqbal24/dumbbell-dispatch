@@ -125,3 +125,17 @@ input{accent-color:var(--ink);width:17px;height:17px;vertical-align:middle}
 @media(max-width:374px){.controls .actions button{font-size:10px;padding:8px 3px}}
 @media print{.numbers{gap:8px}.splash{margin-top:24px}.columns{margin-top:14px}.box{padding:16px}.mast{padding-block:20px}.splash{align-items:center}#paper{border:0}}
 .policy{max-width:700px;padding:20px 0}.policy h1{font-size:48px}.policy h2{margin-top:24px}.policy p{margin:12px 0;overflow-wrap:anywhere}.policy a{color:inherit}
+.csv-card{border-block:1px solid #aaa99c;padding:16px 0;margin:14px 0}
+.csv-tag{font:13px var(--mono);letter-spacing:.08em;color:var(--red)}
+#pick{min-height:44px;padding:10px 16px;background:var(--ink);color:var(--paper);font-weight:800}
+#pick:hover{background:#41473c}
+#csv-example{color:#922b13;text-underline-offset:3px}
+#csv-limits,.csv-foot{font-size:12px;color:#454b40}
+#csv-limits{margin-bottom:0}
+#csv-error:not(:empty){padding:10px 12px;margin-top:12px;color:#7f2b18;border-left:3px solid var(--red);background:#f6e4d9}
+@media(max-width:425px){dialog{padding:17px}dialog h2{font-size:26px}dialog table{font-size:11px}dialog td{overflow-wrap:anywhere}}
+
+.csv-guide summary{cursor:pointer;font-weight:800}
+.csv-guide summary:focus-visible,#csv-example:focus-visible{outline:3px solid #e85f37;outline-offset:3px}
+#clear-file{border:0;padding:3px;text-decoration:underline;text-underline-offset:3px;color:#922b13;font-size:inherit}
+#csv-open,#clear-file,#clear{min-height:26px}
