@@ -98,3 +98,67 @@ test('the configured app identifies its operator and hosting on a durable privac
   assert.doesNotMatch(page,/only-on-server/);
   assert.throws(()=>createApp({...conf,OPERATOR_NAME:''}),/incomplete/);
 });
+
+const csv=require('../public/csv.js');
+const headers='title,start_time,end_time,description,exercise_title,superset_id,exercise_notes,set_index,set_type,weight_lbs,reps,distance_miles,duration_seconds,rpe';
+const exampleRow=(stamp='Sep 2, 2024, 6:05 PM',workout='Confidential')=>
+  '"'+workout+'","'+stamp+'","","never echo, ""quoted""\r\nnotes","Run",,"hidden",0,normal,,,2.5,1481,';
+test('CSV demo uses the same editorial rules as an account, newest first',()=>{
+  const {editions,total,fictional,miles}=csv.parse('\uFEFF'+csv.sample);
+  assert.equal(total,2);
+  assert.equal(fictional,true);
+  assert.equal(miles,false);
+  const [chest,run]=editions.map(tally);
+  assert.equal(chest.stamp,'2026-12-22T09:05:00.000Z');
+  assert.equal(chest.sets,3);
+  assert.equal(chest.warmups,1);
+  assert.equal(chest.reps,15);
+  assert.equal(chest.sec,40);
+  assert.equal(run.meters,4200);
+  assert.equal(edition(editions[0]).title,'Bench named employee of the month');
+});
+test('CSV handles US clock formats, escaped quotes, multiline notes, miles and mixed units',()=>{
+  const raw='\uFEFF'+headers.replace('weight_lbs','weight_kg')+'\r\n'+exampleRow()+'\r\n'+
+    exampleRow('2 September 2024, 18:05').replace('normal','dropset')+'\r\n\r\n'+
+    exampleRow('Sep 2, 2024, 6:05\u202fPM','Other workout');
+  const out=csv.parse(raw);
+  assert.equal(out.total,2);
+  assert.equal(out.miles,true);
+  assert.equal(out.editions[0].date,'2024-09-02T18:05:00.000Z');
+  assert.equal(tally(out.editions[0]).sets,2);
+  assert.equal(tally(out.editions[0]).sec,2962);
+  assert.equal(Math.round(tally(out.editions[0]).meters),8047);
+  assert.doesNotMatch(JSON.stringify(out),/Confidential|Other workout|hidden|Run|never echo|quoted/);
+});
+test('CSV English wall times preserve noon, midnight, leap days and pre-DST dates',()=>{
+  for(const [date,want] of [
+    ['29 Feb 2024, 12:03 AM','2024-02-29T00:03:00'],
+    ['Sept. 1, 2026, 12:10 p.m.','2026-09-01T12:10:00'],
+    ['8 Mar 2026, 02:20:30','2026-03-08T02:20:30'],
+    ['March 10, 2025 at 10:42 pm','2025-03-10T22:42:00']
+  ])assert.equal(csv.parse(headers+'\n'+exampleRow(date)).editions[0].date,want+'.000Z');
+});
+test('CSV validates the entire file, then selects ten recent workouts regardless of row order',()=>{
+  const body=Array.from({length:13},(_,i)=>exampleRow((i+1)+' Mar 2026, 12:32')).join('\n');
+  const out=csv.parse(headers+'\n'+body);
+  assert.equal(out.total,13);
+  assert.equal(out.editions.length,10);
+  assert.equal(out.editions[0].date,'2026-03-13T12:32:00.000Z');
+  assert.equal(out.editions.at(-1).date,'2026-03-04T12:32:00.000Z');
+});
+test('CSV rejects invalid records without revealing fields or replacing the current issue',()=>{
+  const valid=headers+'\n'+exampleRow();
+  for(const source of [
+    '',headers,'date,height_cm\n2026-03-02,170',valid+'\n"private',
+    valid.replace('weight_lbs','distance_km'),valid.replace('title,','start_time,'),
+    valid.replace('2.5','-5'),valid.replace(',,,2.5',',,1.2,2.5'),
+    valid.replace('normal','unknown'),valid.replace('Run',''),
+    valid+'\nwrong,columns',valid.replace('"Run"','"Run"x'),
+    ...['2 septembrr 2026, 12:00','31 Feb 2026, 10:00','1 Jan 2026, 14:00 PM','2 Jan 2026, 25:05','1 Feb 2026, 12:96'].map(date=>valid+'\n'+exampleRow(date))
+  ])assert.throws(()=>csv.parse(source),e=>e instanceof csv.FormatError&&!/Confidential|hidden|Run|never echo|private/.test(e.message));
+});
+test('CSV refuses oversized files before reading and malformed UTF-8',async()=>{
+  const tooLarge={size:12_000_001,arrayBuffer:()=>assert.fail('must not read')};
+  await assert.rejects(csv.read(tooLarge),/12 MB/);
+  await assert.rejects(csv.read(new Blob([Uint8Array.from([255,254])])),/UTF-8/);
+});

@@ -22,7 +22,7 @@ function createApp(config=process.env,request=fetch){
   const hosting=hostInfo?escape(hostInfo):'No Hevy data is requested in sample mode.';
   const pending=new Map();
   const dir=join(__dirname,'public');
-  const files=new Map(['desk.js','clip.js','ink.js','sample.js','app.js','style.css','plate.svg','fonts/Anton-Regular.ttf','fonts/UnifrakturCook-Bold.ttf','fonts/Plex.ttf','fonts/Manrope.ttf','fonts/Fraunces.ttf'].map(name=>['/'+name,readFileSync(join(dir,name))]));
+  const files=new Map(['desk.js','clip.js','ink.js','sample.js','csv.js','app.js','style.css','plate.svg','fonts/Anton-Regular.ttf','fonts/UnifrakturCook-Bold.ttf','fonts/Plex.ttf','fonts/Manrope.ttf','fonts/Fraunces.ttf'].map(name=>['/'+name,readFileSync(join(dir,name))]));
   const privacy=readFileSync(join(dir,'privacy.html'),'utf8')
     .replace('<!--operator-->',()=>operator).replace('<!--hosting-->',()=>hosting)
     .replace('<!--email-->',contact||'the app operator');

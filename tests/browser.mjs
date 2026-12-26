@@ -1,4 +1,4 @@
-import {fileURLToPath} from 'node:url';
+import {checkCsv} from './import.mjs';
 import {createApp} from '../server.cjs';
 import assert from 'node:assert/strict';
 const {chromium}=await import(process.env.PW_MODULE||'playwright');
@@ -37,7 +37,9 @@ try {
  assert.deepEqual(await p.locator('#proof').evaluate(e=>[e.naturalWidth,e.naturalHeight]),[1080,1350]);
  await p.click('#close');
  await p.click('#connect');await p.getByText('Try the sample edition.').waitFor();await p.click('#close');
+ await checkCsv(p,false);
  await p.goto(settings.PUBLIC_ORIGIN);
+ await checkCsv(p,true);
  await p.click('#connect');await p.check('input[name=agree]');
  // Never send the test session to a real identity service.
  await p.route(settings.PUBLIC_ORIGIN+'/connect',async route=>{
