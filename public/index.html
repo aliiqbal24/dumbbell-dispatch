@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#eee8d9">
+<title>The Dumbbell Dispatch · A newspaper for your workouts</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23da4323'/%3E%3Ccircle cx='16' cy='16' r='5' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-auth="demo">
+<template id="data"><!--issues--></template>
+<nav><div class="strap">
+<div class="brand"><svg aria-hidden="true" width="29" height="24" viewBox="0 0 36 22" stroke="currentColor" stroke-width="4"><path d="M0 11h36M5 5v12M10 1v20M26 1v20M31 5v12"/></svg> The workout press</div>
+<div class="tools"><button id="privacy">Privacy</button><button id="connect">Connect Hevy ↗</button></div>
+</div></nav>
+<main>
+<section class="controls">
+<div class="actions"><span id="badge">Example</span><label for="archive">Edition</label><select id="archive" aria-label="Workout edition"></select></div>
+<div class="actions"><button id="remix">↻ Rewrite</button><button id="clip">Save clipping</button><button id="print">Print</button><button id="why">Check facts</button></div>
+</section>
+<div id="notice" role="status"></div>
+<article id="paper">
+<div class="mast">
+<div class="seal"><b>100%</b><span>RECYCLED<br>WEIGHTS</span></div>
+<div class="title">The Dumbbell Dispatch</div>
+<div class="slogan">All the news<br>that’s fit<br>to lift.</div>
+</div>
+<div class="rule"><span id="issue"></span><time id="date"></time><span id="price">One rep a copy</span></div>
+<section class="splash">
+<div class="left">
+<div class="label"><span class="red">EXCLUSIVE</span><span id="section"></span></div>
+<h1 id="headline" aria-live="polite"></h1>
+<p id="lede"></p>
+</div>
+<figure><img id="art" alt="A weight plate faces a room full of reporters at a press conference.">
+<figcaption><strong id="quote"></strong> <span id="caption"></span></figcaption>
+</figure>
+</section>
+<section class="columns">
+<div class="box"><h2>By the numbers</h2><div class="numbers"><div><b id="sets"></b>SETS</div><div><b id="reps"></b>REPS</div><div><b id="dept"></b>DESKS</div></div></div>
+<div class="box"><h2>Classifieds</h2><p id="ad"></p></div>
+<div class="box"><h2>Gym weather</h2><div class="weather"><svg viewBox="0 0 68 55" width="58" height="48" stroke="currentColor" fill="none" stroke-width="3" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="23" r="12" fill="#e6532f"/><path d="M24 1v5m0 35v5M2 23h5m34 0h5M9 8l4 4m23 0 4-4M9 38l4-4"/><path d="M20 47C3 45 10 26 23 30c3-20 28-17 29 0 16-4 20 17 0 17Z" fill="#f8f3e7"/></svg><strong id="weather"></strong></div></div>
+</section>
+<footer><span id="credit"></span><span>Independent satire · UTC</span></footer>
+</article>
+<aside>The numbers come from the log. We made up the news. <button id="clear">Clear this edition</button></aside>
+</main>
+<dialog id="modal"><section id="inner"></section><button id="close">Close</button></dialog>
+<template id="contact"><!--operator--></template>
+<script src="ink.js"></script><script src="desk.js"></script><script src="sample.js"></script><script src="clip.js"></script><script src="app.js"></script>
+</body>
+</html>

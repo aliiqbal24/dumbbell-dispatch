@@ -1,0 +1,12 @@
+{
+  "name": "dumbbell-dispatch",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {"node": ">=22"},
+  "scripts": {
+    "start": "node server.cjs",
+    "local": "node launch.cjs",
+    "test": "node --test tests/app.test.cjs",
+    "test:browser": "node tests/browser.mjs"
+  }
+}
