@@ -145,7 +145,7 @@ function csvPanel(about=false){
 $('csv-open').onclick=()=>csvPanel();
 function privacy(showFileInfo=false){
   const local=!showFileInfo?'':'<h3>When you open a CSV</h3><p>The file stays on this device. This tab keeps only file times and exercise totals for up to ten workouts in memory. Clear this edition or reload to remove them. Saved files and prints remain in your control.</p>';
-  if(document.body.dataset.auth!=='ready')return local+'<h3>Sample mode</h3><p>The six examples are fictional. Sign-in is disabled. No account request or analytics service is used.</p><p id="operator"></p>';
+  if(document.body.dataset.auth!=='ready')return local+'<h3>Sample mode</h3><p>The six examples are fictional. Sign-in is disabled. No account request or analytics service is used.</p><p id="operator"></p><p><a href="./privacy.html" target="_blank" rel="noopener">Read the full privacy notice</a></p>';
   return local+'<h3>Who sees what</h3><p>Hevy sends this app’s server a token, basic account fields and the first page of up to ten workouts. The server immediately reduces them to dates, exercise categories and counts. It returns only those figures to this browser. No profile fields, notes or tokens are saved. The app uses no analytics service, model API or public feed. It cannot change your workouts.</p><h3>Your controls</h3><p>Clear this edition or refresh to remove the visible issues. In Hevy profile settings, revoke the grant under Apps and AI plugins. Every new read starts a fresh authorization. Printouts or saved PDFs stay under your control.</p><p>Operator contact: <span id="operator"></span></p>';
 }
 function contact(){
